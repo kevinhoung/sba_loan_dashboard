@@ -8,9 +8,7 @@ It opens on the entire United States. You can narrow the view by state, then cou
 
 Any of these opens the dashboard:
 
-- https://vegas-sba-dashboard.vercel.app
-- https://sba-acquisitions-dashboard.vercel.app
-- https://kevinhoung.github.io/sba_loan_dashboard/
+- https://kevinhoung.com/sbadash/
 
 To leave a comment or open an issue, use the GitHub repo: https://github.com/kevinhoung/sba_loan_dashboard
 

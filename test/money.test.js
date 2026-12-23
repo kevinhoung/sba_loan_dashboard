@@ -13,8 +13,8 @@ test('amounts of at least one billion render as billions with two decimals', () 
   assert.equal(formatMoney(500), '$500');
 
   const approved = readPublishedPayload().kpis.total_approved_usd;
-  assert.equal(approved, 1137263700);
-  assert.equal(formatMoney(approved), '$1.14B');
+  assert.equal(approved, 1195199700);
+  assert.equal(formatMoney(approved), '$1.20B');
 });
 
 test('the headline approved total uses the shared money formatter', () => {

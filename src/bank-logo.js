@@ -15,9 +15,11 @@ const LEGAL_SUFFIXES = [
 // consumer brand lives on a different domain than the charter site.
 export const DOMAIN_OVERRIDES = {
   'Zions Bank, A Division of': 'zionsbank.com',
+  'Zions Bancorporation, National Association': 'zionsbank.com',
   'America First Federal Credit Union': 'americafirst.com',
   'Readycap Lending, LLC': 'readycapital.com',
   'Newtek Small Business Finance, Inc.': 'newtekone.com',
+  'Newtek Small Business Finance, LLC': 'newtekone.com',
   'Lendistry SBLC, LLC': 'lendistry.com',
   'Harvest Small Business Finance, LLC': 'harvestsbf.com',
   'Mountain America FCU': 'macu.com',

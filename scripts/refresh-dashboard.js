@@ -6,9 +6,10 @@ import { readPayloadFromHtml } from '../src/published.js';
 
 const csvPath = process.argv[2];
 const htmlPath = process.argv[3] || new URL('../index.html', import.meta.url);
+const asOfArg = process.argv[4];
 
 if (!csvPath) {
-  console.error('Usage: node scripts/refresh-dashboard.js <foia.csv> [index.html]');
+  console.error('Usage: node scripts/refresh-dashboard.js <foia.csv> [index.html] [as-of YYYY-MM-DD]');
   process.exit(1);
 }
 
@@ -24,7 +25,17 @@ payload.benchmarks = previous.benchmarks;
 
 const maxDate = eligible.map((loan) => loan.approvalDate).filter(Boolean).sort().at(-1) || '';
 const through = maxDate.slice(0, 7);
-const asOf = normalized.find((loan) => loan.asOfDate)?.asOfDate || '2026-06-30';
+// normalizeRow drops AsOfDate, so read it from the raw rows. The CSV file name
+// (..._asof_YYMMDD.csv) is the fallback, then an explicit argument overrides both.
+const fileAsOf = String(csvPath).match(/asof[_-](\d{2})(\d{2})(\d{2})/i);
+const asOf = asOfArg
+  || String(records.find((row) => row.AsOfDate)?.AsOfDate || '').trim().slice(0, 10)
+  || (fileAsOf ? `20${fileAsOf[1]}-${fileAsOf[2]}-${fileAsOf[3]}` : '');
+if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf)) {
+  console.error(`Could not determine the as-of date (got "${asOf}"). Pass it as YYYY-MM-DD.`);
+  process.exit(1);
+}
+const sourceFile = `FOIA_7a_FY2020_Present_asof_${asOf.slice(2, 4)}${asOf.slice(5, 7)}${asOf.slice(8, 10)}.csv`;
 
 let html = readFileSync(htmlPath, 'utf8');
 html = html.replace(
@@ -36,11 +47,13 @@ const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'Jul
 const [year, month] = through.split('-').map(Number);
 const throughLabel = `${monthNames[month - 1]} ${year}`;
 
-html = html.replaceAll('through March 2026', `through ${throughLabel}`);
-html = html.replaceAll('as of March 2026', `as of ${throughLabel}`);
+const monthPattern = monthNames.join('|');
+html = html.replace(new RegExp(`through (?:${monthPattern}) \\d{4}`, 'g'), `through ${throughLabel}`);
+html = html.replace(new RegExp(`as of (?:${monthPattern}) \\d{4}`, 'g'), `as of ${throughLabel}`);
+html = html.replace(new RegExp(`FY2020 to (?:${monthPattern}) \\d{4}`, 'g'), `FY2020 to ${throughLabel}`);
 html = html.replace(
-  /<li><strong>foia-7a-fy2020-present-asof-260331\.csv<\/strong>[\s\S]*?<\/li>/,
-  `<li><strong>FOIA_7a_FY2020_Present_asof_260630.csv</strong> — primary dataset. SBA's FOIA release of every 7(a) loan FY2020 through ${throughLabel}. ${normalized.length.toLocaleString('en-US')} rows nationally, ${clarkProjects.length.toLocaleString('en-US')} for Clark County, ${withoutRestaurants.length.toLocaleString('en-US')} after restaurant exclusion, ${eligible.length.toLocaleString('en-US')} after cancelled loans are removed.</li>`,
+  /<li><strong>(?:foia-7a-fy2020-present-asof-\d{6}|FOIA_7a_FY2020_Present_asof_\d{6})\.csv<\/strong>[\s\S]*?<\/li>/i,
+  `<li><strong>${sourceFile}</strong> — primary dataset. SBA's FOIA release of every 7(a) loan FY2020 through ${throughLabel}. ${normalized.length.toLocaleString('en-US')} rows nationally, ${clarkProjects.length.toLocaleString('en-US')} for Clark County, ${withoutRestaurants.length.toLocaleString('en-US')} after restaurant exclusion, ${eligible.length.toLocaleString('en-US')} after cancelled loans are removed.</li>`,
 );
 html = html.replaceAll('7a_504_foia_data_dictionary-asof-260331.xlsx', '7a_504_foia_data_dictionary.xlsx');
 html = html.replace(

@@ -4,23 +4,23 @@ import { readPublishedPayload } from '../src/published.js';
 
 const payload = readPublishedPayload();
 
-test('the published dashboard keeps the June 2026 Clark County headline numbers', () => {
-  assert.equal(payload.kpis.total_loans, 2187);
-  assert.equal(payload.kpis.total_approved_usd, 1137263700);
-  assert.equal(payload.kpis.median_loan_usd, 185000);
-  assert.equal(payload.kpis.avg_loan_usd, 520011);
-  assert.equal(payload.kpis.acquisition_loans, 159);
-  assert.equal(payload.kpis.startup_loans, 242);
-  assert.equal(payload.kpis.existing_business_loans, 1228);
-  assert.equal(payload.kpis.avg_interest_rate, 9.1);
+test('the published dashboard keeps the September 2026 Clark County headline numbers', () => {
+  assert.equal(payload.kpis.total_loans, 2270);
+  assert.equal(payload.kpis.total_approved_usd, 1195199700);
+  assert.equal(payload.kpis.median_loan_usd, 200000);
+  assert.equal(payload.kpis.avg_loan_usd, 526520);
+  assert.equal(payload.kpis.acquisition_loans, 174);
+  assert.equal(payload.kpis.startup_loans, 263);
+  assert.equal(payload.kpis.existing_business_loans, 1258);
+  assert.equal(payload.kpis.avg_interest_rate, 9.08);
   assert.equal(payload.kpis.avg_term_months, 136);
-  assert.equal(payload.kpis.unique_lenders, 152);
-  assert.equal(payload.kpis.jobs_supported, 23794);
-  assert.equal(payload.kpis.fy_range, '2020-2026 (through Jun 2026)');
-  assert.equal(payload.kpis.fy_count['2026'], 254);
-  assert.equal(payload.sub1m_acq.count, 97);
+  assert.equal(payload.kpis.unique_lenders, 157);
+  assert.equal(payload.kpis.jobs_supported, 24640);
+  assert.equal(payload.kpis.fy_range, '2020-2026 (through Sep 2026)');
+  assert.equal(payload.kpis.fy_count['2026'], 341);
+  assert.equal(payload.sub1m_acq.count, 108);
   assert.equal(payload.sub1m_acq.median_loan, 350000);
-  assert.equal(payload.acquisitions.total, 159);
+  assert.equal(payload.acquisitions.total, 174);
 });
 
 test('published fiscal-year, monthly, and size counts add up to the same loans', () => {
@@ -55,15 +55,15 @@ test('published rates stay inside 0 to 100', () => {
   });
 });
 
-test('the published monthly series includes October 2025 and runs through June 2026', () => {
+test('the published monthly series includes October 2025 and runs through September 2026', () => {
   const october = payload.monthly_trend.find((month) => month.ym === '2025-10');
   const last = payload.monthly_trend.at(-1);
   assert.equal(october.n, 0);
   assert.equal(october.acquisitions, 0);
-  assert.equal(last.ym, '2026-06');
+  assert.equal(last.ym, '2026-09');
   assert.equal(payload.cities.some((city) => city.city === 'Orlando'), false);
   assert.equal(payload.cities.some((city) => city.city === 'Orlando, FL'), false);
   assert.equal(payload.cities.some((city) => city.city === 'Las Vegas'), true);
   assert.equal(payload.acquisitions.by_city['Orlando, FL'], 1);
-  assert.equal(payload.recent_acq.length, 5);
+  assert.equal(payload.recent_acq.length, 50);
 });

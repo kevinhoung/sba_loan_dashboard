@@ -2,7 +2,7 @@
 
 A dashboard of SBA 7(a) loans for looking at small-business acquisitions.
 
-It opens on the entire United States. You can narrow the view by state, then county, then city. An acquisition is a loan the SBA marks as “Change of Ownership,” meaning the money was used to buy an existing business. Restaurants and food service (NAICS 722) and cancelled loans are left out. The figures run from FY2020 through the June 30, 2026 SBA file.
+It opens on the entire United States. You can narrow the view by state, then county, then city. An acquisition is a loan the SBA marks as “Change of Ownership,” meaning the money was used to buy an existing business. Restaurants and food service (NAICS 722) and cancelled loans are left out. The figures run from FY2020 through the September 30, 2026 SBA file.
 
 ## Open it
 
@@ -28,4 +28,4 @@ node --test test/*.test.js
 
 ## Data
 
-The source is the SBA 7(a) FOIA file `FOIA_7a_FY2020_Present_asof_260630.csv`, covering FY2020 through June 30, 2026. That raw file is not in this repo. Do not commit secrets.
+The source is the SBA 7(a) FOIA file `FOIA_7a_FY2020_Present_asof_260930.csv`, covering FY2020 through September 30, 2026. That raw file is not in this repo. Do not commit secrets.
